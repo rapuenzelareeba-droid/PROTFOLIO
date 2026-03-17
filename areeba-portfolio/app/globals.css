@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --bg-secondary: #12121a;
+  --fg: #f0f0f5;
+  --muted: #6b6b80;
+  --accent: #00d4aa;
+  --border: #1f1f2e;
+  --warm: #ff6b4a;
+}
+
+.light {
+  --bg: #fafafa;
+  --bg-secondary: #ffffff;
+  --fg: #1a1a2e;
+  --muted: #6b7280;
+  --accent: #00a080;
+  --border: #e5e7eb;
+  --warm: #e85d3a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--warm) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Flip Cards */
+.flip-card-container {
+  perspective: 1200px;
+  width: 100%;
+  height: 420px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+.flip-card-back { transform: rotateY(180deg); }
+
+/* Floating Animation */
+.floating { animation: float 6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Animated Background Dots (Simple CSS) */
+.bg-dots {
+  background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.1;
+}
